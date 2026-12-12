@@ -1,0 +1,18 @@
+# Copy to apps/newsletter/.dev.vars (git-ignored) for `wrangler dev`. Never commit real values.
+# Mock mode needs none of these. For a live test, set EMAIL_MODE=live in .dev.vars only with
+# the owner's authorisation and an owner-controlled test address.
+# Cloudflare's documented Turnstile test secret that always passes:
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+TOKEN_SIGNING_SECRET=
+PENDING_ENCRYPTION_KEY=
+RATE_HMAC_SECRET=
+DEPLOY_EVENT_SECRET=
+RESEND_WEBHOOK_SECRET=
+ADMIN_API_TOKEN=
+RESEND_API_KEY=
+RESEND_SEGMENT_ID=
+RESEND_TOPIC_ID=
+EMAIL_FROM=
+EMAIL_REPLY_TO=
+SENDER_POSTAL_ADDRESS=
+OWNER_TEST_ADDRESSES=

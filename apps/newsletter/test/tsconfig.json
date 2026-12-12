@@ -1,0 +1,5 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": { "types": ["node"] },
+  "include": ["./**/*.ts", "../src/config.ts", "../src/crypto.ts", "../src/provider.ts", "../src/service.ts", "../src/store.ts", "../src/templates.ts", "../src/turnstile.ts"]
+}

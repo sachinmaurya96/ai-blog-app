@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Posts",
+    "slug": "posts",
+    "path": "outstatic/content/posts",
+    "parent": null
+  },
+  {
+    "title": "Skills",
+    "slug": "skills",
+    "path": "outstatic/content/skills",
+    "parent": null
+  },
+  {
+    "title": "Categories",
+    "slug": "categories",
+    "path": "outstatic/content/categories",
+    "parent": null
+  },
+  {
+    "title": "Authors",
+    "slug": "authors",
+    "path": "outstatic/content/authors",
+    "parent": null
+  },
+  {
+    "title": "Pages",
+    "slug": "pages",
+    "path": "outstatic/content/pages",
+    "parent": null
+  }
+]

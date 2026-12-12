@@ -1,0 +1,20 @@
+{
+  "title": "pages",
+  "type": "object",
+  "properties": {
+    "description": {
+      "title": "Description",
+      "description": "Shown under the title and as the meta description.",
+      "required": true,
+      "fieldType": "Text",
+      "dataType": "string"
+    },
+    "updatedAt": {
+      "title": "Updated on",
+      "description": "Date of the last material change (shown on policy pages).",
+      "required": false,
+      "fieldType": "Date",
+      "dataType": "date"
+    }
+  }
+}

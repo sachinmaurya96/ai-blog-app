@@ -1,0 +1,31 @@
+{
+  // Newsletter Worker — safe defaults: mock email, no automatic sends.
+  // Secrets are set with `wrangler secret put NAME`, never in this file.
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "promptlab-newsletter",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "durable_objects": {
+    "bindings": [{ "name": "NEWSLETTER_STATE", "class_name": "NewsletterState" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["NewsletterState"] }],
+  "triggers": {
+    // Daily cleanup of expired operational data; weekly digest draft on Mondays 09:00 UTC.
+    "crons": ["15 3 * * *", "0 9 * * 1"]
+  },
+  "vars": {
+    "EMAIL_MODE": "mock",
+    "AUTO_NOTIFY": "false",
+    "POST_NOTIFICATIONS": "false",
+    "LIVE_SEND_ALLOWED": "false",
+    "WELCOME_ENABLED": "true",
+    "SITE_ORIGIN": "http://localhost:4173",
+    "ALLOWED_ORIGINS": "http://localhost:3000",
+    "PRODUCTION_BRANCH": "main",
+    "SITE_NAME": "PromptLab",
+    "POLICY_VERSION": "2026-12-12",
+    "DAILY_CONFIRMATION_CAP": "20"
+  },
+  "observability": { "enabled": true }
+}

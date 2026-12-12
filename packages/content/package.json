@@ -1,0 +1,28 @@
+{
+  "name": "@promptlab/content",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Validated adapter for Outstatic Markdown files, safe Markdown rendering, SEO analysis and release manifests.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@promptlab/config": "0.1.0",
+    "github-slugger": "2.0.0",
+    "hast-util-to-string": "3.0.1",
+    "rehype-sanitize": "6.0.0",
+    "rehype-slug": "6.0.0",
+    "remark-gfm": "4.0.1",
+    "remark-parse": "11.0.0",
+    "remark-rehype": "11.1.2",
+    "unified": "11.0.5",
+    "unist-util-visit": "5.2.0",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/hast": "3.0.5",
+    "@types/mdast": "4.0.4"
+  }
+}

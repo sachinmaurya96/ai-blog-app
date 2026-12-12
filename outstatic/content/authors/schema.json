@@ -1,0 +1,76 @@
+{
+  "title": "authors",
+  "type": "object",
+  "properties": {
+    "description": {
+      "title": "Short bio",
+      "description": "One or two truthful sentences. No invented credentials.",
+      "required": true,
+      "fieldType": "Text",
+      "dataType": "string"
+    },
+    "role": {
+      "title": "Role",
+      "description": "e.g. \"Editor\".",
+      "required": false,
+      "fieldType": "String",
+      "dataType": "string"
+    },
+    "expertise": {
+      "title": "Expertise",
+      "description": "Real, verifiable experience only.",
+      "required": false,
+      "fieldType": "Text",
+      "dataType": "string"
+    },
+    "website": {
+      "title": "Website",
+      "description": "https URL.",
+      "required": false,
+      "fieldType": "String",
+      "dataType": "string"
+    },
+    "linkedin": {
+      "title": "LinkedIn",
+      "description": "https URL.",
+      "required": false,
+      "fieldType": "String",
+      "dataType": "string"
+    },
+    "github": {
+      "title": "GitHub",
+      "description": "https URL.",
+      "required": false,
+      "fieldType": "String",
+      "dataType": "string"
+    },
+    "pinterest": {
+      "title": "Pinterest",
+      "description": "https URL.",
+      "required": false,
+      "fieldType": "String",
+      "dataType": "string"
+    },
+    "x": {
+      "title": "X",
+      "description": "https URL.",
+      "required": false,
+      "fieldType": "String",
+      "dataType": "string"
+    },
+    "avatar": {
+      "title": "Avatar",
+      "description": "Optional portrait.",
+      "required": false,
+      "fieldType": "Image",
+      "dataType": "image"
+    },
+    "avatarAlt": {
+      "title": "Avatar alt text",
+      "description": "Required when an avatar is set.",
+      "required": false,
+      "fieldType": "String",
+      "dataType": "string"
+    }
+  }
+}

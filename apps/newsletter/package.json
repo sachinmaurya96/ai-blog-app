@@ -1,0 +1,15 @@
+{
+  "name": "@promptlab/newsletter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Isolated Cloudflare Worker for double opt-in newsletter signup, provider adapter and campaign ledger. Defaults to mock mode.",
+  "scripts": {
+    "dev": "wrangler dev --port 8787 --local",
+    "check:bundle": "wrangler deploy --dry-run --outdir .wrangler/dry-run"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261210.1",
+    "wrangler": "4.173.1"
+  }
+}

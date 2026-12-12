@@ -1,0 +1,67 @@
+# Continuous integration: lint, types, unit + e2e tests, both static builds,
+# SEO audit, CMS build and Worker bundle check. Never deploys and never sends
+# email: every integration runs in mock/off mode.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NEXT_TELEMETRY_DISABLED: '1'
+  WRANGLER_SEND_METRICS: 'false'
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run validate:content
+      - run: npx playwright install --with-deps chromium
+      - name: E2E + accessibility (fixture build)
+        run: npm run test:e2e
+      - name: Production-content build (preview semantics, never indexable)
+        run: npm run build:web
+      - run: npm run seo:audit
+      - run: npm run check:newsletter-bundle
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: reports
+          path: |
+            reports/
+            playwright-report/
+          retention-days: 14
+
+  cms:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/cms
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: apps/cms/package-lock.json
+      - run: npm ci
+      - run: npm run build

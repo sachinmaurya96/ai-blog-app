@@ -1,0 +1,34 @@
+{
+  "title": "categories",
+  "type": "object",
+  "properties": {
+    "description": {
+      "title": "Summary",
+      "description": "Unique, useful summary of the category.",
+      "required": true,
+      "fieldType": "Text",
+      "dataType": "string"
+    },
+    "order": {
+      "title": "Order",
+      "description": "Lower numbers are listed first.",
+      "required": false,
+      "fieldType": "Number",
+      "dataType": "number"
+    },
+    "coverImage": {
+      "title": "Cover image",
+      "description": "Optional.",
+      "required": false,
+      "fieldType": "Image",
+      "dataType": "image"
+    },
+    "coverAlt": {
+      "title": "Cover alt text",
+      "description": "Required when a cover image is set.",
+      "required": false,
+      "fieldType": "String",
+      "dataType": "string"
+    }
+  }
+}

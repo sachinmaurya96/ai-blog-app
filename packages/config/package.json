@@ -1,0 +1,15 @@
+{
+  "name": "@promptlab/config",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Public site configuration, environment validation and design tokens. No secrets.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./site": "./src/site.ts",
+    "./tokens": "./src/tokens.ts"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}

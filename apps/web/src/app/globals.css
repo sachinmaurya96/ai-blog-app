@@ -1,0 +1,384 @@
+@import 'tailwindcss';
+
+/*
+ * Tokens from docs/03-design-system.md (mirrored in packages/config/src/tokens.ts
+ * and checked by tests/unit/tokens.test.ts). Extra tokens:
+ *   wash / tint  — quiet block backgrounds (muted text still >= 4.5:1)
+ *   field        — form control borders (>= 3:1 against paper and surface)
+ */
+@theme {
+  --color-paper: #faf9f6;
+  --color-surface: #ffffff;
+  --color-ink: #202124;
+  --color-muted: #626871;
+  --color-accent: #346859;
+  --color-accent-hover: #254d42;
+  --color-line: #e5e3dd;
+  --color-error: #a32929;
+  --color-focus: #2465c5;
+  --color-wash: #f3f1eb;
+  --color-tint: #eef3f0;
+  --color-field: #8a8f96;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: Georgia, Cambria, 'Times New Roman', Times, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --text-display: clamp(2rem, 4vw, 3.75rem);
+  --text-display--line-height: 1.08;
+  --text-h2: clamp(1.75rem, 2.4vw, 2.25rem);
+  --text-h2--line-height: 1.18;
+  --text-h3: clamp(1.3125rem, 1.6vw, 1.5625rem);
+  --text-h3--line-height: 1.28;
+
+  --radius-card: 10px;
+  --ease-quiet: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: 1.5rem;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  ::selection {
+    background: #cfe3da;
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  img,
+  picture,
+  video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1240px;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 1.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  .link {
+    color: var(--color-accent);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: color 150ms var(--ease-quiet);
+  }
+  .link:hover {
+    color: var(--color-accent-hover);
+    text-decoration-thickness: 2px;
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    padding: 0.625rem 1.25rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    transition:
+      background-color 150ms var(--ease-quiet),
+      color 150ms var(--ease-quiet),
+      border-color 150ms var(--ease-quiet);
+  }
+  .btn-primary {
+    background: var(--color-accent);
+    color: var(--color-surface);
+  }
+  .btn-primary:hover {
+    background: var(--color-accent-hover);
+  }
+  .btn-secondary {
+    border: 1px solid var(--color-field);
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+  .btn-secondary:hover {
+    border-color: var(--color-ink);
+  }
+  .btn[disabled],
+  .btn[aria-disabled='true'] {
+    cursor: not-allowed;
+    background: var(--color-wash);
+    color: var(--color-muted);
+    border: 1px dashed var(--color-field);
+  }
+
+  .field {
+    min-height: 44px;
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid var(--color-field);
+    background: var(--color-surface);
+    padding: 0.625rem 0.875rem;
+    font-size: 1rem;
+    color: var(--color-ink);
+  }
+  .field::placeholder {
+    color: var(--color-muted);
+  }
+  .field[aria-invalid='true'] {
+    border-color: var(--color-error);
+    border-width: 2px;
+  }
+
+  .rule {
+    border: 0;
+    border-top: 1px solid var(--color-line);
+  }
+
+  /* Long-form article typography. */
+  .prose {
+    font-family: var(--font-serif);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--color-ink);
+  }
+  @media (min-width: 768px) {
+    .prose {
+      font-size: 1.125rem;
+    }
+  }
+  .prose > * + * {
+    margin-top: 1.15em;
+  }
+  .prose h2 {
+    margin-top: 2.2em;
+    font-size: var(--text-h2);
+    line-height: 1.2;
+    scroll-margin-top: 1.5rem;
+  }
+  .prose h3 {
+    margin-top: 1.9em;
+    font-size: var(--text-h3);
+    line-height: 1.3;
+    scroll-margin-top: 1.5rem;
+  }
+  .prose h4,
+  .prose h5,
+  .prose h6 {
+    margin-top: 1.6em;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 650;
+    letter-spacing: 0;
+  }
+  .prose h2 + *,
+  .prose h3 + *,
+  .prose h4 + * {
+    margin-top: 0.6em;
+  }
+  .prose a {
+    color: var(--color-accent);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+  .prose a:hover {
+    color: var(--color-accent-hover);
+    text-decoration-thickness: 2px;
+  }
+  .prose strong {
+    font-weight: 700;
+  }
+  .prose ul,
+  .prose ol {
+    padding-left: 1.4em;
+  }
+  .prose ul {
+    list-style: disc;
+  }
+  .prose ol {
+    list-style: decimal;
+  }
+  .prose li + li {
+    margin-top: 0.4em;
+  }
+  .prose li::marker {
+    color: var(--color-muted);
+  }
+  .prose blockquote {
+    border-left: 2px solid var(--color-accent);
+    padding-left: 1.1em;
+    color: #3c4043;
+    font-style: italic;
+  }
+  .prose hr {
+    border: 0;
+    border-top: 1px solid var(--color-line);
+    margin-block: 2.5em;
+  }
+  .prose :not(pre) > code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    background: var(--color-wash);
+    border: 1px solid var(--color-line);
+    border-radius: 5px;
+    padding: 0.1em 0.35em;
+    overflow-wrap: anywhere;
+  }
+  .prose .table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
+    background: var(--color-surface);
+  }
+  .prose table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .prose th,
+  .prose td {
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .prose th {
+    font-weight: 650;
+    background: var(--color-wash);
+  }
+  .prose tr:last-child td {
+    border-bottom: 0;
+  }
+  .prose img {
+    border-radius: 8px;
+  }
+  .prose input[type='checkbox'] {
+    margin-right: 0.4em;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+@layer utilities {
+  .sr-only-focusable:not(:focus):not(:focus-within) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+/* Mobile navigation built on <details>, so it works without JavaScript. */
+details.nav-disclosure > summary {
+  list-style: none;
+}
+details.nav-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+details.toc > summary {
+  list-style: none;
+}
+details.toc > summary::-webkit-details-marker {
+  display: none;
+}
+details.toc[open] .toc-chevron {
+  transform: rotate(180deg);
+}
+
+@media print {
+  header[role='banner'],
+  footer[role='contentinfo'],
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* AdSense: collapse slots Google reports as unfilled. */
+ins.adsbygoogle[data-ad-status='unfilled'] {
+  display: none !important;
+}
+.ad-slot:has(ins.adsbygoogle[data-ad-status='unfilled']) {
+  display: none;
+}

@@ -1,0 +1,21 @@
+# Logical schema only; map to real Outstatic generated frontmatter.
+title: "Example draft — not for production"
+slug: example-draft
+status: draft
+publishedAt: null
+updatedAt: null
+author: owner
+category: photography
+description: "Replace with an original description."
+coverImage: ""
+coverAlt: ""
+seoTitle: ""
+seoDescription: ""
+canonicalOverride: ""
+noindex: true
+featured: false
+primaryKeyword: ""
+secondaryKeywords: []
+testedModel: ""
+testedAt: null
+# skill-only: version, compatibleTools, downloadPath, license, lastTestedAt

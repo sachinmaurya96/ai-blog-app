@@ -1,0 +1,40 @@
+# OPTIONAL and OFF by default. Sends a signed "deployment is live" event to the
+# newsletter Worker so it can detect new posts. It only runs when started by
+# hand, against the protected `production` environment (add required
+# reviewers in GitHub → Settings → Environments). The Worker verifies the
+# signature, freshness, nonce, branch, origin AND that the live
+# release-manifest.json matches this commit before doing anything.
+# With POST_NOTIFICATIONS/AUTO_NOTIFY off (the defaults) it only updates the
+# baseline and creates drafts for approval.
+name: Notify newsletter of a verified production deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: Commit SHA that is live on the production site
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.sha }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Send signed deploy event
+        env:
+          NEWSLETTER_API_URL: ${{ vars.NEWSLETTER_API_URL }}
+          SITE_URL: ${{ vars.SITE_URL }}
+          EXPECTED_PROJECT: ${{ vars.EXPECTED_PROJECT }}
+          DEPLOY_EVENT_SECRET: ${{ secrets.DEPLOY_EVENT_SECRET }}
+          DEPLOY_SHA: ${{ inputs.sha }}
+        run: node scripts/send-deploy-event.ts

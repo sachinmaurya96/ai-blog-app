@@ -1,0 +1,12 @@
+# Project operating rules
+Build the actual working application in this workspace. Read MASTER_PROMPT.md and docs/01-architecture.md before modifying files. Use project skills from .claude/skills and consult only relevant docs per task. Keep IMPLEMENTATION_STATUS.md and DECISIONS.md current with evidence, commands, blockers and next steps.
+
+## Non-negotiables
+- Separate static public Next.js app from dynamic local Outstatic CMS. Never place Outstatic OAuth endpoints, server actions, runtime secrets or database clients in the static export. Newsletter Worker is isolated. GitHub is source of truth for content; no Supabase/MongoDB/Postgres. Use standard Markdown plus whitelisted rendering; never execute arbitrary CMS-authored MDX/JS.
+- Verify current official docs and installed package APIs before choosing compatible pinned versions. Commit lockfile. No guessed APIs, no fake data or fake successful UI. Do not use force flags or overwrite this kit. Avoid unnecessary packages and expensive services.
+- Public web is editorial-first, accessible, fast, responsive, SEO-ready. No heavy animations, 3D backgrounds or fake dashboards. Admin features must be real or clearly disabled with an actionable reason.
+- Use least-privilege GitHub access, private repository if drafts sensitive, local CMS loopback, server-only secrets. No subscriber data or email logs in Git; no raw tokens in logs. No credentials in client bundles. No public admin endpoints without explicit authentication/authorization.
+- Do not deploy, buy anything, send real emails, activate ads, alter DNS or push to an external repository without explicit owner authorization. Never enable unrestricted bulk mail or paid auto-upgrades. Default all external integrations off or dry-run. Tests use mock providers and synthetic addresses.
+- Test original prompt results before publication. Keep sample content draft and noindex/out of sitemap; no mass publication of 30 drafts. No fake search volume, keyword difficulty, backlinks, author credentials, ratings, or approval guarantees.
+- Follow WCAG 2.2 AA goals, safe semantic HTML, keyboard navigation, reduced motion, descriptive alt text, proper headings. Do not use color alone to signal state.
+- Every phase: implement, lint, typecheck, test, inspect browser at mobile/tablet/desktop, record what passed and what is pending. Do not mark complete without evidence. If blocked by external keys, implement local mocks and finish unrelated work; document owner-only steps.

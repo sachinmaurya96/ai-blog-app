@@ -1,0 +1,58 @@
+{
+  "name": "promptlab",
+  "private": true,
+  "description": "Static editorial library for AI creative prompts and downloadable skills, edited with a local Outstatic dashboard.",
+  "type": "module",
+  "engines": {
+    "node": ">=24.11.0 <25"
+  },
+  "packageManager": "npm@11.6.2",
+  "workspaces": [
+    "packages/*",
+    "apps/web",
+    "apps/newsletter"
+  ],
+  "scripts": {
+    "dev:web": "npm run media:prepare && npm run dev --workspace @promptlab/web",
+    "dev:web:fixtures": "CONTENT_MODE=fixtures npm run media:prepare && CONTENT_MODE=fixtures npm run dev --workspace @promptlab/web",
+    "dev:cms": "npm run dev --prefix apps/cms",
+    "dev:newsletter": "npm run dev --workspace @promptlab/newsletter",
+    "install:cms": "npm ci --prefix apps/cms",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "tsc -p packages/content --noEmit && tsc -p packages/config --noEmit && tsc -p apps/web --noEmit && tsc -p apps/newsletter --noEmit && tsc -p apps/newsletter/test --noEmit && tsc -p scripts --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "validate:content": "node scripts/validate-content.ts",
+    "fixtures:media": "node scripts/generate-fixture-media.ts",
+    "media:prepare": "node scripts/prepare-media.ts",
+    "build:web": "node scripts/build-web.ts",
+    "build:fixtures": "CONTENT_MODE=fixtures node scripts/build-web.ts",
+    "validate:output": "node scripts/validate-output.ts",
+    "seo:audit": "node scripts/seo-audit.ts",
+    "serve:web": "node scripts/serve-static.ts apps/web/out 4173",
+    "test:e2e": "npm run build:fixtures && playwright test",
+    "test:e2e:only": "playwright test",
+    "newsletter:preview": "node scripts/newsletter-preview.ts",
+    "release:check": "node scripts/release-check.ts",
+    "check": "npm run lint && npm run typecheck && npm run test && npm run validate:content && npm run test:e2e && npm run build:web && npm run seo:audit",
+    "check:newsletter-bundle": "npm run check:bundle --workspace @promptlab/newsletter"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "9.39.5",
+    "@playwright/test": "1.66.0",
+    "@types/node": "24.19.5",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.1",
+    "fast-xml-parser": "5.12.1",
+    "fflate": "0.8.4",
+    "globals": "16.4.0",
+    "hast-util-to-html": "9.0.7",
+    "node-html-parser": "9.0.20",
+    "pagefind": "1.6.0",
+    "sharp": "0.35.6",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.75.0",
+    "vitest": "5.1.2"
+  }
+}

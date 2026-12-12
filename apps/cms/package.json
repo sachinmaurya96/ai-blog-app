@@ -1,0 +1,29 @@
+{
+  "name": "promptlab-cms",
+  "private": true,
+  "description": "Local-only Outstatic dashboard (GitHub-backed) plus an owner-only content health companion. Never deploy publicly without a security review.",
+  "engines": {
+    "node": ">=24.11.0 <25"
+  },
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1 --port 3001",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1 --port 3001",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@tailwindcss/postcss": "4.1.10",
+    "next": "16.5.1",
+    "outstatic": "2.2.5",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "4.1.10"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "postcss": "8.5.35",
+    "typescript": "6.0.3"
+  }
+}

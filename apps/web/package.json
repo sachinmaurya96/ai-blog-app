@@ -1,0 +1,26 @@
+{
+  "name": "@promptlab/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --port 3000",
+    "build": "next build"
+  },
+  "dependencies": {
+    "@promptlab/config": "0.1.0",
+    "@promptlab/content": "0.1.0",
+    "hast-util-to-jsx-runtime": "2.3.7",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/hast": "3.0.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "postcss": "8.5.35",
+    "tailwindcss": "4.3.5"
+  }
+}

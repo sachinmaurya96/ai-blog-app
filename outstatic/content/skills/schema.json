@@ -1,0 +1,196 @@
+{
+  "title": "skills",
+  "type": "object",
+  "properties": {
+    "description": {
+      "title": "Description",
+      "description": "One or two sentence summary shown on cards and as the default meta description (aim for 120–160 characters).",
+      "required": true,
+      "fieldType": "Text",
+      "dataType": "string"
+    },
+    "category": {
+      "title": "Category",
+      "description": "Primary category. Must be a published Categories document.",
+      "required": true,
+      "fieldType": "Select",
+      "dataType": "string",
+      "values": [
+        {
+          "label": "Photography",
+          "value": "photography"
+        },
+        {
+          "label": "Product design",
+          "value": "product-design"
+        },
+        {
+          "label": "Graphic design",
+          "value": "graphic-design"
+        },
+        {
+          "label": "3D & illustration",
+          "value": "3d"
+        },
+        {
+          "label": "AI skills",
+          "value": "ai-skills"
+        }
+      ]
+    },
+    "authorSlug": {
+      "title": "Author slug",
+      "description": "Slug of a published document in the Authors collection, e.g. \"editor\".",
+      "required": true,
+      "fieldType": "String",
+      "dataType": "string"
+    },
+    "tags": {
+      "title": "Tags",
+      "description": "Used for related resources and search. Tag pages are not generated.",
+      "required": false,
+      "fieldType": "Tags",
+      "dataType": "array"
+    },
+    "coverImage": {
+      "title": "Cover image",
+      "description": "Original image you have rights to. JPEG, PNG, WebP or AVIF; no SVG.",
+      "required": false,
+      "fieldType": "Image",
+      "dataType": "image"
+    },
+    "coverAlt": {
+      "title": "Cover alt text",
+      "description": "Required when a cover image is set. Describe what the image shows.",
+      "required": false,
+      "fieldType": "String",
+      "dataType": "string"
+    },
+    "coverCaption": {
+      "title": "Cover caption",
+      "description": "Optional visible caption, e.g. model, settings and credit.",
+      "required": false,
+      "fieldType": "String",
+      "dataType": "string"
+    },
+    "seoTitle": {
+      "title": "SEO title",
+      "description": "Optional. Overrides the page title in search results (aim for 50–60 characters).",
+      "required": false,
+      "fieldType": "String",
+      "dataType": "string"
+    },
+    "seoDescription": {
+      "title": "SEO description",
+      "description": "Optional. Overrides the meta description.",
+      "required": false,
+      "fieldType": "Text",
+      "dataType": "string"
+    },
+    "canonicalOverride": {
+      "title": "Canonical override",
+      "description": "Leave empty. Only for reviewed syndicated copies: the https URL of the original.",
+      "required": false,
+      "fieldType": "String",
+      "dataType": "string"
+    },
+    "noindex": {
+      "title": "Hide from search engines",
+      "description": "Keeps the page reachable but out of the sitemap, RSS and search engines.",
+      "required": false,
+      "fieldType": "Boolean",
+      "dataType": "boolean"
+    },
+    "featured": {
+      "title": "Featured",
+      "description": "Candidate for the homepage feature slot (needs a cover image).",
+      "required": false,
+      "fieldType": "Boolean",
+      "dataType": "boolean"
+    },
+    "primaryKeyword": {
+      "title": "Primary keyword",
+      "description": "The researched query this page answers. Used only by the local SEO report.",
+      "required": false,
+      "fieldType": "String",
+      "dataType": "string"
+    },
+    "secondaryKeywords": {
+      "title": "Secondary keywords",
+      "description": "Up to two related phrases. Used only by the local SEO report.",
+      "required": false,
+      "fieldType": "Tags",
+      "dataType": "array"
+    },
+    "testedModel": {
+      "title": "Tested model",
+      "description": "Model and version the prompts were actually tested with, e.g. \"Midjourney v7\".",
+      "required": false,
+      "fieldType": "String",
+      "dataType": "string"
+    },
+    "testedAt": {
+      "title": "Tested on",
+      "description": "Date the prompts were last tested.",
+      "required": false,
+      "fieldType": "Date",
+      "dataType": "date"
+    },
+    "updatedAt": {
+      "title": "Updated on",
+      "description": "Set only when the article was materially revised. Keeps the original publish date.",
+      "required": false,
+      "fieldType": "Date",
+      "dataType": "date"
+    },
+    "version": {
+      "title": "Version",
+      "description": "Semantic version of the download, e.g. 1.0.0.",
+      "required": true,
+      "fieldType": "String",
+      "dataType": "string"
+    },
+    "compatibleTools": {
+      "title": "Compatible tools",
+      "description": "Agents or apps the skill was actually tested with.",
+      "required": false,
+      "fieldType": "Tags",
+      "dataType": "array"
+    },
+    "downloadPath": {
+      "title": "Download path",
+      "description": "skills-src/<folder> (zipped at build) or an uploaded /media/uploads/<file>.zip or .md.",
+      "required": true,
+      "fieldType": "String",
+      "dataType": "string"
+    },
+    "license": {
+      "title": "License",
+      "description": "License of the download, e.g. MIT or CC BY 4.0.",
+      "required": true,
+      "fieldType": "String",
+      "dataType": "string"
+    },
+    "installGuide": {
+      "title": "Install guide",
+      "description": "Markdown installation steps shown under “Installation”.",
+      "required": true,
+      "fieldType": "Text",
+      "dataType": "string"
+    },
+    "changelog": {
+      "title": "Changelog",
+      "description": "Markdown list of versions and changes.",
+      "required": false,
+      "fieldType": "Text",
+      "dataType": "string"
+    },
+    "lastTestedAt": {
+      "title": "Last tested on",
+      "description": "Date the skill was last installed and tested end to end.",
+      "required": false,
+      "fieldType": "Date",
+      "dataType": "date"
+    }
+  }
+}
